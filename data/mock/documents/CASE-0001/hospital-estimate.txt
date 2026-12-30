@@ -1,0 +1,12 @@
+FICTIONAL TEACHING DOCUMENT - NOT A REAL MEDICAL OR BILLING RECORD
+Hospital Estimate
+Patient Name: Surya
+Patient Reference: PAT-SURYA
+Provider Name: Agar Hospital
+Estimate Date: 10-03-2026
+Procedure: DEMO planned procedure placeholder
+Line item amount: INR 60000.00
+Line item amount: INR 40000.00
+Total Amount: INR 100000.00
+Currency: INR
+Description: Fictional planned-admission estimate for learning only.

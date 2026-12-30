@@ -1,0 +1,2338 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "users": {
+      "desk": "DESK_STAFF",
+      "supervisor": "SUPERVISOR",
+      "system": "SYSTEM",
+      "payer": "MOCK_PAYER"
+    },
+    "hospitals": {
+      "HSP-DEMO-1": {
+        "name": "Demo Network Hospital"
+      },
+      "HSP-DEMO-2": {
+        "name": "Demo Non-network Hospital"
+      }
+    },
+    "policies": {
+      "POL-DEMO-A": {
+        "name": "Fictional Learning Policy A",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-31",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "network": [
+          "HSP-DEMO-1"
+        ],
+        "members": {
+          "PAT-DEMO-01": "2026-01-01",
+          "PAT-DEMO-02": "2026-01-01",
+          "PAT-DEMO-03": "2026-01-01",
+          "PAT-DEMO-04": "2026-01-01",
+          "PAT-DEMO-05": "2026-01-01",
+          "PAT-DEMO-06": "2026-01-01",
+          "PAT-DEMO-07": "2026-01-01",
+          "PAT-DEMO-08": "2026-01-01",
+          "PAT-DEMO-09": "2026-01-01",
+          "PAT-DEMO-10": "2026-01-01"
+        }
+      }
+    },
+    "rules": {
+      "RULE-DEMO-A-v1": {
+        "pre_days": 30,
+        "post_days": 60,
+        "submission_days": 30,
+        "supplementary_days": 15,
+        "cashless_minutes": 60,
+        "discharge_minutes": 180,
+        "warning_minutes": 15,
+        "query_days": 7,
+        "planned_notice_hours": 48,
+        "emergency_notice_hours": 24,
+        "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+      }
+    }
+  },
+  "reference_hash": "f20399e98ce172892faa3e11288a4547fb2ff787aee6ec023ec61c07c838ee8c",
+  "scenarios": {
+    "CASE-0001": {
+      "title": "Planned cashless admission to settlement",
+      "now": "2026-03-10T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0001",
+        "patient_id": "PAT-DEMO-01",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-1",
+        "mode": "CASHLESS",
+        "admission_type": "PLANNED",
+        "advised_on": "2026-03-01",
+        "planned_admission_at": "2026-03-10T02:30:00Z",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": null,
+        "intimated_at": "2026-03-07T02:30:00Z",
+        "estimate_paise": 10000000,
+        "expenses": []
+      },
+      "responses": {
+        "PREAUTH": [
+          {
+            "type": "APPROVED",
+            "amount_paise": 10000000
+          }
+        ],
+        "DISCHARGE_AUTH": [
+          {
+            "type": "APPROVED",
+            "amount_paise": 10000000
+          }
+        ],
+        "CLAIM_SUBMISSION": [
+          {
+            "type": "SETTLED",
+            "amount_paise": 10000000
+          }
+        ]
+      }
+    },
+    "CASE-0002": {
+      "title": "Emergency cashless query and approved reply",
+      "now": "2026-03-10T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0002",
+        "patient_id": "PAT-DEMO-02",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-1",
+        "mode": "CASHLESS",
+        "admission_type": "EMERGENCY",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": null,
+        "intimated_at": "2026-03-10T02:45:00Z",
+        "estimate_paise": 5000000,
+        "expenses": []
+      },
+      "responses": {
+        "PREAUTH": [
+          {
+            "type": "QUERY",
+            "reason": "Provide the fictional estimate reference."
+          },
+          {
+            "type": "APPROVED",
+            "amount_paise": 5000000
+          }
+        ]
+      }
+    },
+    "CASE-0003": {
+      "title": "Cashless enhancement with partial final settlement",
+      "now": "2026-03-10T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0003",
+        "patient_id": "PAT-DEMO-03",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-1",
+        "mode": "CASHLESS",
+        "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": null,
+        "intimated_at": "2026-03-07T02:30:00Z",
+        "estimate_paise": 10000000,
+        "expenses": []
+      },
+      "responses": {
+        "PREAUTH": [
+          {
+            "type": "APPROVED",
+            "amount_paise": 10000000
+          }
+        ],
+        "ENHANCEMENT": [
+          {
+            "type": "APPROVED",
+            "amount_paise": 12000000
+          }
+        ],
+        "DISCHARGE_AUTH": [
+          {
+            "type": "APPROVED",
+            "amount_paise": 12000000
+          }
+        ],
+        "CLAIM_SUBMISSION": [
+          {
+            "type": "PARTIALLY_SETTLED",
+            "amount_paise": 11500000,
+            "reason": "Fictional non-payable items: 500000 paise; staff review required."
+          }
+        ]
+      }
+    },
+    "CASE-0004": {
+      "title": "Direct-paid MRI inside pre-hospitalisation window",
+      "now": "2026-03-13T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0004",
+        "patient_id": "PAT-DEMO-04",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-2",
+        "mode": "REIMBURSEMENT",
+        "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": "2026-03-12T04:30:00Z",
+        "intimated_at": "2026-03-07T02:30:00Z",
+        "estimate_paise": 10000000,
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-03-01",
+            "amount_paise": 650000,
+            "description": "DEMO pre-admission MRI"
+          },
+          {
+            "expense_id": "EXP-2",
+            "service_date": "2026-03-11",
+            "amount_paise": 10000000,
+            "description": "DEMO hospital bill"
+          }
+        ]
+      },
+      "responses": {
+        "CLAIM_SUBMISSION": [
+          {
+            "type": "SETTLED",
+            "amount_paise": 10000000
+          },
+          {
+            "type": "SETTLED",
+            "amount_paise": 650000
+          }
+        ]
+      }
+    },
+    "CASE-0005": {
+      "title": "Direct-paid test outside the mock pre-hospitalisation window",
+      "now": "2026-03-13T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0005",
+        "patient_id": "PAT-DEMO-05",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-2",
+        "mode": "REIMBURSEMENT",
+        "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": "2026-03-12T04:30:00Z",
+        "intimated_at": "2026-03-07T02:30:00Z",
+        "estimate_paise": 2000000,
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-02-07",
+            "amount_paise": 100000,
+            "description": "DEMO test 31 days before admission"
+          },
+          {
+            "expense_id": "EXP-2",
+            "service_date": "2026-03-11",
+            "amount_paise": 2000000,
+            "description": "DEMO hospital bill"
+          }
+        ]
+      },
+      "responses": {
+        "CLAIM_SUBMISSION": [
+          {
+            "type": "SETTLED",
+            "amount_paise": 2000000
+          }
+        ]
+      }
+    },
+    "CASE-0006": {
+      "title": "Late reimbursement submission and mock rejection",
+      "now": "2026-04-15T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0006",
+        "patient_id": "PAT-DEMO-06",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-2",
+        "mode": "REIMBURSEMENT",
+        "admission_type": "EMERGENCY",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": "2026-03-12T04:30:00Z",
+        "intimated_at": "2026-03-10T02:40:00Z",
+        "estimate_paise": 2000000,
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-03-11",
+            "amount_paise": 2000000,
+            "description": "DEMO hospital bill"
+          }
+        ]
+      },
+      "responses": {
+        "CLAIM_SUBMISSION": [
+          {
+            "type": "REJECTED",
+            "reason": "Fictional late-submission reason; investigate, do not infer real claim eligibility."
+          }
+        ]
+      }
+    },
+    "CASE-0007": {
+      "title": "Post-discharge pharmacy expense inside window",
+      "now": "2026-03-20T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0007",
+        "patient_id": "PAT-DEMO-07",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-2",
+        "mode": "REIMBURSEMENT",
+        "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": "2026-03-12T04:30:00Z",
+        "intimated_at": "2026-03-07T02:30:00Z",
+        "estimate_paise": 2000000,
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-03-19",
+            "amount_paise": 50000,
+            "description": "DEMO pharmacy expense"
+          }
+        ]
+      },
+      "responses": {
+        "CLAIM_SUBMISSION": [
+          {
+            "type": "SETTLED",
+            "amount_paise": 50000
+          }
+        ]
+      }
+    },
+    "CASE-0008": {
+      "title": "Conflicting dates require staff correction",
+      "now": "2026-03-13T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0008",
+        "patient_id": "PAT-DEMO-08",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-1",
+        "mode": "CASHLESS",
+        "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": "2026-03-09T04:30:00Z",
+        "intimated_at": "2026-03-07T02:30:00Z",
+        "estimate_paise": 1000000,
+        "expenses": []
+      },
+      "responses": {
+        "PREAUTH": [
+          {
+            "type": "DENIED",
+            "reason": "Fictional cashless denial; reimbursement requires staff review."
+          }
+        ]
+      }
+    },
+    "CASE-0009": {
+      "title": "Duplicate payer message is ignored without duplicate claim",
+      "now": "2026-03-10T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0009",
+        "patient_id": "PAT-DEMO-09",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-1",
+        "mode": "CASHLESS",
+        "admission_type": "EMERGENCY",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": null,
+        "intimated_at": "2026-03-10T02:40:00Z",
+        "estimate_paise": 1000000,
+        "expenses": []
+      },
+      "responses": {
+        "PREAUTH": [
+          {
+            "type": "APPROVED",
+            "amount_paise": 1000000
+          }
+        ]
+      }
+    },
+    "CASE-0010": {
+      "title": "Timeout preserves unknown outcome until a payer reply reconciles it",
+      "now": "2026-03-10T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0010",
+        "patient_id": "PAT-DEMO-10",
+        "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-DEMO-1",
+        "mode": "CASHLESS",
+        "admission_type": "EMERGENCY",
+        "admitted_at": "2026-03-10T02:30:00Z",
+        "discharged_at": null,
+        "intimated_at": "2026-03-10T02:40:00Z",
+        "estimate_paise": 1000000,
+        "expenses": []
+      },
+      "responses": {
+        "PREAUTH": [
+          {
+            "type": "TIMEOUT"
+          },
+          {
+            "type": "APPROVED",
+            "amount_paise": 1000000
+          }
+        ]
+      }
+    }
+  },
+  "cases": {
+    "CASE-0001": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "3890d8c76ac6fce34b41096e64a4e5d3369276a63ecf500926e30bdcc90cf85b",
+          "result": "CASE-0001",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0001",
+            "facts": {
+              "case_id": "CASE-0001",
+              "patient_id": "PAT-DEMO-01",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "PLANNED",
+              "advised_on": "2026-03-01",
+              "planned_admission_at": "2026-03-10T02:30:00Z",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 10000000,
+              "expenses": []
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 1,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "6fb36e00ee1ed412d24b53bdd8458a1eeb897ef321f03277fda8ff259cff9c6f"
+        },
+        {
+          "event_id": "EVT-000002",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "system",
+          "action": "tick",
+          "key": "409c6249-e07e-41ed-ae95-6db005178701",
+          "command_hash": "f186379f0bb737148a513fb3c79434b6689a764711a2e670f3bbffa9347c1da6",
+          "result": [
+            {
+              "deadline_id": "DL-0001",
+              "status": "MET"
+            }
+          ],
+          "error": null,
+          "previous_hash": "6fb36e00ee1ed412d24b53bdd8458a1eeb897ef321f03277fda8ff259cff9c6f",
+          "snapshot": {
+            "case_id": "CASE-0001",
+            "facts": {
+              "case_id": "CASE-0001",
+              "patient_id": "PAT-DEMO-01",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "PLANNED",
+              "advised_on": "2026-03-01",
+              "planned_admission_at": "2026-03-10T02:30:00Z",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 10000000,
+              "expenses": []
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 2,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "21677c56addbef2b7fc92c1c145627b8807f9353e63352df01bc40935607fd3c"
+        },
+        {
+          "event_id": "EVT-000003",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "desk",
+          "action": "draft",
+          "key": "38803b31-14b9-41f4-a6b6-4acc22b1ae14",
+          "command_hash": "eacdf3049e3506b57049eba6c54778315620fa58b844ff25c3d974200ffd94e9",
+          "result": "REQ-0001",
+          "error": null,
+          "previous_hash": "21677c56addbef2b7fc92c1c145627b8807f9353e63352df01bc40935607fd3c",
+          "snapshot": {
+            "case_id": "CASE-0001",
+            "facts": {
+              "case_id": "CASE-0001",
+              "patient_id": "PAT-DEMO-01",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "PLANNED",
+              "advised_on": "2026-03-01",
+              "planned_admission_at": "2026-03-10T02:30:00Z",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 10000000,
+              "expenses": []
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [
+              {
+                "request_id": "REQ-0001",
+                "claim_id": "MAIN",
+                "type": "PREAUTH",
+                "effective_type": "PREAUTH",
+                "root_request_id": "REQ-0001",
+                "reply_to": null,
+                "payload": {
+                  "amount_paise": 5000000,
+                  "note": "",
+                  "channel": "MOCK_PORTAL",
+                  "evidence_version": 1
+                },
+                "content_version": 1,
+                "content_hash": "6bf0cb6390cf4e77569b1d24a0866166e5075008b44d7d1656a650b7112d27c0",
+                "status": "DRAFT",
+                "created_at": "2026-03-10T03:00:00Z"
+              }
+            ],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 3,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "74c3ff640681a62fac7a0701876d48caaa91a2188892c3de35dd612461978b87"
+        },
+        {
+          "event_id": "EVT-000004",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "supervisor",
+          "action": "approve",
+          "key": "24b3cf01-ac25-41dd-b924-9ec2faa4d01c",
+          "command_hash": "df34f46dd3c91346d7d8972209f2edf2b03b844aa45ddc584c5fb9134a8040e0",
+          "result": "APPROVED",
+          "error": null,
+          "previous_hash": "74c3ff640681a62fac7a0701876d48caaa91a2188892c3de35dd612461978b87",
+          "snapshot": {
+            "case_id": "CASE-0001",
+            "facts": {
+              "case_id": "CASE-0001",
+              "patient_id": "PAT-DEMO-01",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "PLANNED",
+              "advised_on": "2026-03-01",
+              "planned_admission_at": "2026-03-10T02:30:00Z",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 10000000,
+              "expenses": []
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [
+              {
+                "request_id": "REQ-0001",
+                "claim_id": "MAIN",
+                "type": "PREAUTH",
+                "effective_type": "PREAUTH",
+                "root_request_id": "REQ-0001",
+                "reply_to": null,
+                "payload": {
+                  "amount_paise": 5000000,
+                  "note": "",
+                  "channel": "MOCK_PORTAL",
+                  "evidence_version": 1
+                },
+                "content_version": 1,
+                "content_hash": "6bf0cb6390cf4e77569b1d24a0866166e5075008b44d7d1656a650b7112d27c0",
+                "status": "APPROVED",
+                "created_at": "2026-03-10T03:00:00Z"
+              }
+            ],
+            "responses": [],
+            "approvals": [
+              {
+                "request_id": "REQ-0001",
+                "content_version": 1,
+                "content_hash": "6bf0cb6390cf4e77569b1d24a0866166e5075008b44d7d1656a650b7112d27c0",
+                "reviewer": "supervisor",
+                "decision": "APPROVE",
+                "decided_at": "2026-03-10T03:00:00Z"
+              }
+            ],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 4,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "37215c9a8d279b131296aafe2317f317865930e0a6fc1396ac5d3999e9156bf3"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0001",
+        "facts": {
+          "case_id": "CASE-0001",
+          "patient_id": "PAT-DEMO-01",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-1",
+          "mode": "CASHLESS",
+          "admission_type": "PLANNED",
+          "advised_on": "2026-03-01",
+          "planned_admission_at": "2026-03-10T02:30:00Z",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": null,
+          "intimated_at": "2026-03-07T02:30:00Z",
+          "estimate_paise": 10000000,
+          "expenses": []
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_CASHLESS",
+            "status": "PREAUTH_DRAFT",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [],
+        "requests": [
+          {
+            "request_id": "REQ-0001",
+            "claim_id": "MAIN",
+            "type": "PREAUTH",
+            "effective_type": "PREAUTH",
+            "root_request_id": "REQ-0001",
+            "reply_to": null,
+            "payload": {
+              "amount_paise": 5000000,
+              "note": "",
+              "channel": "MOCK_PORTAL",
+              "evidence_version": 1
+            },
+            "content_version": 1,
+            "content_hash": "6bf0cb6390cf4e77569b1d24a0866166e5075008b44d7d1656a650b7112d27c0",
+            "status": "APPROVED",
+            "created_at": "2026-03-10T03:00:00Z"
+          }
+        ],
+        "responses": [],
+        "approvals": [
+          {
+            "request_id": "REQ-0001",
+            "content_version": 1,
+            "content_hash": "6bf0cb6390cf4e77569b1d24a0866166e5075008b44d7d1656a650b7112d27c0",
+            "reviewer": "supervisor",
+            "decision": "APPROVE",
+            "decided_at": "2026-03-10T03:00:00Z"
+          }
+        ],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-10T03:00:00Z",
+            "due_at": "2026-03-08T02:30:00Z",
+            "warn_at": "2026-03-08T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-07T02:30:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-10T03:00:00Z",
+        "version": 4,
+        "path": "CASHLESS",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0002": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "e9c316bf0119476bda388648fc59ee319b8926f058c9bde295d127afccc11862",
+          "result": "CASE-0002",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0002",
+            "facts": {
+              "case_id": "CASE-0002",
+              "patient_id": "PAT-DEMO-02",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "EMERGENCY",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-10T02:45:00Z",
+              "estimate_paise": 5000000,
+              "expenses": [],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-11T02:30:00Z",
+                "warn_at": "2026-03-11T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-10T02:45:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 1,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "996920ed8c8f3966e79bf2ea568c95b8cfaa38392b7348278c9155e1722ec8a3"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0002",
+        "facts": {
+          "case_id": "CASE-0002",
+          "patient_id": "PAT-DEMO-02",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-1",
+          "mode": "CASHLESS",
+          "admission_type": "EMERGENCY",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": null,
+          "intimated_at": "2026-03-10T02:45:00Z",
+          "estimate_paise": 5000000,
+          "expenses": [],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_CASHLESS",
+            "status": "PREAUTH_DRAFT",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-10T03:00:00Z",
+            "due_at": "2026-03-11T02:30:00Z",
+            "warn_at": "2026-03-11T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-10T02:45:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-10T03:00:00Z",
+        "version": 1,
+        "path": "CASHLESS",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0003": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "a9b7cf91d1797ad1266ccd9dfab01b85edf18ab30f53fb29d27ab9bac52a41c8",
+          "result": "CASE-0003",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0003",
+            "facts": {
+              "case_id": "CASE-0003",
+              "patient_id": "PAT-DEMO-03",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "PLANNED",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 10000000,
+              "expenses": [],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 1,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "0db6c5168450493cb86e884e97f7edfe3be8ee679420df027b0a3187e4f15335"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0003",
+        "facts": {
+          "case_id": "CASE-0003",
+          "patient_id": "PAT-DEMO-03",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-1",
+          "mode": "CASHLESS",
+          "admission_type": "PLANNED",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": null,
+          "intimated_at": "2026-03-07T02:30:00Z",
+          "estimate_paise": 10000000,
+          "expenses": [],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_CASHLESS",
+            "status": "PREAUTH_DRAFT",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-10T03:00:00Z",
+            "due_at": "2026-03-08T02:30:00Z",
+            "warn_at": "2026-03-08T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-07T02:30:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-10T03:00:00Z",
+        "version": 1,
+        "path": "CASHLESS",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0004": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-13T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "b33636001016a385953925a0ea594dddd672d601486702512df6c02bd12dc734",
+          "result": "CASE-0004",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0004",
+            "facts": {
+              "case_id": "CASE-0004",
+              "patient_id": "PAT-DEMO-04",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-2",
+              "mode": "REIMBURSEMENT",
+              "admission_type": "PLANNED",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": "2026-03-12T04:30:00Z",
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 10000000,
+              "expenses": [
+                {
+                  "expense_id": "EXP-1",
+                  "service_date": "2026-03-01",
+                  "amount_paise": 650000,
+                  "description": "DEMO pre-admission MRI"
+                },
+                {
+                  "expense_id": "EXP-2",
+                  "service_date": "2026-03-11",
+                  "amount_paise": 10000000,
+                  "description": "DEMO hospital bill"
+                }
+              ],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_REIMBURSEMENT",
+                "status": "COLLECTING",
+                "approved_paise": 0,
+                "settled_paise": 0
+              },
+              {
+                "claim_id": "PREPOST",
+                "kind": "SUPPLEMENTARY_PRE_POST",
+                "status": "COLLECTING",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [
+              {
+                "expense_id": "EXP-1",
+                "service_date": "2026-03-01",
+                "amount_paise": 650000,
+                "description": "DEMO pre-admission MRI",
+                "timing": "PRE_HOSP",
+                "relation": "PROPOSED",
+                "excluded": false,
+                "claim_id": null,
+                "rule_set_id": "RULE-DEMO-A-v1"
+              },
+              {
+                "expense_id": "EXP-2",
+                "service_date": "2026-03-11",
+                "amount_paise": 10000000,
+                "description": "DEMO hospital bill",
+                "timing": "INPATIENT",
+                "relation": "PROPOSED",
+                "excluded": false,
+                "claim_id": null,
+                "rule_set_id": "RULE-DEMO-A-v1"
+              }
+            ],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "REIMBURSEMENT_SUBMISSION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-12T04:30:00Z",
+                "due_at": "2026-04-11T18:29:59Z",
+                "warn_at": "2026-04-11T18:14:59Z",
+                "owner": "PATIENT",
+                "status": "OPEN",
+                "completed_at": null,
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              },
+              {
+                "deadline_id": "DL-0002",
+                "type": "PRE_POST_SUBMISSION",
+                "subject": "PREPOST",
+                "starts_at": "2026-03-12T04:30:00Z",
+                "due_at": "2026-05-26T18:29:59Z",
+                "warn_at": "2026-05-26T18:14:59Z",
+                "owner": "PATIENT",
+                "status": "OPEN",
+                "completed_at": null,
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              },
+              {
+                "deadline_id": "DL-0003",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-13T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-13T03:00:00Z",
+            "version": 1,
+            "path": "REIMBURSEMENT",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "66f2c38afbbfbd1b317bd898a4fd410ff7bac698f657d2ba0c7866a05f81cd9b"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0004",
+        "facts": {
+          "case_id": "CASE-0004",
+          "patient_id": "PAT-DEMO-04",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-2",
+          "mode": "REIMBURSEMENT",
+          "admission_type": "PLANNED",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": "2026-03-12T04:30:00Z",
+          "intimated_at": "2026-03-07T02:30:00Z",
+          "estimate_paise": 10000000,
+          "expenses": [
+            {
+              "expense_id": "EXP-1",
+              "service_date": "2026-03-01",
+              "amount_paise": 650000,
+              "description": "DEMO pre-admission MRI"
+            },
+            {
+              "expense_id": "EXP-2",
+              "service_date": "2026-03-11",
+              "amount_paise": 10000000,
+              "description": "DEMO hospital bill"
+            }
+          ],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_REIMBURSEMENT",
+            "status": "COLLECTING",
+            "approved_paise": 0,
+            "settled_paise": 0
+          },
+          {
+            "claim_id": "PREPOST",
+            "kind": "SUPPLEMENTARY_PRE_POST",
+            "status": "COLLECTING",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-03-01",
+            "amount_paise": 650000,
+            "description": "DEMO pre-admission MRI",
+            "timing": "PRE_HOSP",
+            "relation": "PROPOSED",
+            "excluded": false,
+            "claim_id": null,
+            "rule_set_id": "RULE-DEMO-A-v1"
+          },
+          {
+            "expense_id": "EXP-2",
+            "service_date": "2026-03-11",
+            "amount_paise": 10000000,
+            "description": "DEMO hospital bill",
+            "timing": "INPATIENT",
+            "relation": "PROPOSED",
+            "excluded": false,
+            "claim_id": null,
+            "rule_set_id": "RULE-DEMO-A-v1"
+          }
+        ],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "REIMBURSEMENT_SUBMISSION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-12T04:30:00Z",
+            "due_at": "2026-04-11T18:29:59Z",
+            "warn_at": "2026-04-11T18:14:59Z",
+            "owner": "PATIENT",
+            "status": "OPEN",
+            "completed_at": null,
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          },
+          {
+            "deadline_id": "DL-0002",
+            "type": "PRE_POST_SUBMISSION",
+            "subject": "PREPOST",
+            "starts_at": "2026-03-12T04:30:00Z",
+            "due_at": "2026-05-26T18:29:59Z",
+            "warn_at": "2026-05-26T18:14:59Z",
+            "owner": "PATIENT",
+            "status": "OPEN",
+            "completed_at": null,
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          },
+          {
+            "deadline_id": "DL-0003",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-13T03:00:00Z",
+            "due_at": "2026-03-08T02:30:00Z",
+            "warn_at": "2026-03-08T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-07T02:30:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-13T03:00:00Z",
+        "version": 1,
+        "path": "REIMBURSEMENT",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0005": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-13T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "80b53a2ac32c2deb7fe4b2774a7f280decfe0366281a7c78829655fbdf5fdf98",
+          "result": "CASE-0005",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0005",
+            "facts": {
+              "case_id": "CASE-0005",
+              "patient_id": "PAT-DEMO-05",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-2",
+              "mode": "REIMBURSEMENT",
+              "admission_type": "PLANNED",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": "2026-03-12T04:30:00Z",
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 2000000,
+              "expenses": [
+                {
+                  "expense_id": "EXP-1",
+                  "service_date": "2026-02-07",
+                  "amount_paise": 100000,
+                  "description": "DEMO test 31 days before admission"
+                },
+                {
+                  "expense_id": "EXP-2",
+                  "service_date": "2026-03-11",
+                  "amount_paise": 2000000,
+                  "description": "DEMO hospital bill"
+                }
+              ],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_REIMBURSEMENT",
+                "status": "COLLECTING",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [
+              {
+                "expense_id": "EXP-1",
+                "service_date": "2026-02-07",
+                "amount_paise": 100000,
+                "description": "DEMO test 31 days before admission",
+                "timing": "OUTSIDE_WINDOW",
+                "relation": "PROPOSED",
+                "excluded": false,
+                "claim_id": null,
+                "rule_set_id": "RULE-DEMO-A-v1"
+              },
+              {
+                "expense_id": "EXP-2",
+                "service_date": "2026-03-11",
+                "amount_paise": 2000000,
+                "description": "DEMO hospital bill",
+                "timing": "INPATIENT",
+                "relation": "PROPOSED",
+                "excluded": false,
+                "claim_id": null,
+                "rule_set_id": "RULE-DEMO-A-v1"
+              }
+            ],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "REIMBURSEMENT_SUBMISSION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-12T04:30:00Z",
+                "due_at": "2026-04-11T18:29:59Z",
+                "warn_at": "2026-04-11T18:14:59Z",
+                "owner": "PATIENT",
+                "status": "OPEN",
+                "completed_at": null,
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              },
+              {
+                "deadline_id": "DL-0002",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-13T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [
+              {
+                "issue_id": "ISS-0001",
+                "code": "OUTSIDE_WINDOW",
+                "message": "Expense EXP-1 needs staff review.",
+                "severity": "WARNING",
+                "subject": "EXP-1",
+                "resolved": false
+              }
+            ],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-13T03:00:00Z",
+            "version": 1,
+            "path": "REIMBURSEMENT",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "NEEDS_ATTENTION"
+          },
+          "hash": "ebf3256bafd747d2a5f05f68ba485c556f9be91b2e6886f40e2f8896020652d8"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0005",
+        "facts": {
+          "case_id": "CASE-0005",
+          "patient_id": "PAT-DEMO-05",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-2",
+          "mode": "REIMBURSEMENT",
+          "admission_type": "PLANNED",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": "2026-03-12T04:30:00Z",
+          "intimated_at": "2026-03-07T02:30:00Z",
+          "estimate_paise": 2000000,
+          "expenses": [
+            {
+              "expense_id": "EXP-1",
+              "service_date": "2026-02-07",
+              "amount_paise": 100000,
+              "description": "DEMO test 31 days before admission"
+            },
+            {
+              "expense_id": "EXP-2",
+              "service_date": "2026-03-11",
+              "amount_paise": 2000000,
+              "description": "DEMO hospital bill"
+            }
+          ],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_REIMBURSEMENT",
+            "status": "COLLECTING",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-02-07",
+            "amount_paise": 100000,
+            "description": "DEMO test 31 days before admission",
+            "timing": "OUTSIDE_WINDOW",
+            "relation": "PROPOSED",
+            "excluded": false,
+            "claim_id": null,
+            "rule_set_id": "RULE-DEMO-A-v1"
+          },
+          {
+            "expense_id": "EXP-2",
+            "service_date": "2026-03-11",
+            "amount_paise": 2000000,
+            "description": "DEMO hospital bill",
+            "timing": "INPATIENT",
+            "relation": "PROPOSED",
+            "excluded": false,
+            "claim_id": null,
+            "rule_set_id": "RULE-DEMO-A-v1"
+          }
+        ],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "REIMBURSEMENT_SUBMISSION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-12T04:30:00Z",
+            "due_at": "2026-04-11T18:29:59Z",
+            "warn_at": "2026-04-11T18:14:59Z",
+            "owner": "PATIENT",
+            "status": "OPEN",
+            "completed_at": null,
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          },
+          {
+            "deadline_id": "DL-0002",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-13T03:00:00Z",
+            "due_at": "2026-03-08T02:30:00Z",
+            "warn_at": "2026-03-08T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-07T02:30:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [
+          {
+            "issue_id": "ISS-0001",
+            "code": "OUTSIDE_WINDOW",
+            "message": "Expense EXP-1 needs staff review.",
+            "severity": "WARNING",
+            "subject": "EXP-1",
+            "resolved": false
+          }
+        ],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-13T03:00:00Z",
+        "version": 1,
+        "path": "REIMBURSEMENT",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "NEEDS_ATTENTION"
+      }
+    },
+    "CASE-0006": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-04-15T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "0d93645ba9af8acfe8079a7e529d6fcf1dce901b8c3f4426001789604e80b4bb",
+          "result": "CASE-0006",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0006",
+            "facts": {
+              "case_id": "CASE-0006",
+              "patient_id": "PAT-DEMO-06",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-2",
+              "mode": "REIMBURSEMENT",
+              "admission_type": "EMERGENCY",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": "2026-03-12T04:30:00Z",
+              "intimated_at": "2026-03-10T02:40:00Z",
+              "estimate_paise": 2000000,
+              "expenses": [
+                {
+                  "expense_id": "EXP-1",
+                  "service_date": "2026-03-11",
+                  "amount_paise": 2000000,
+                  "description": "DEMO hospital bill"
+                }
+              ],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_REIMBURSEMENT",
+                "status": "COLLECTING",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [
+              {
+                "expense_id": "EXP-1",
+                "service_date": "2026-03-11",
+                "amount_paise": 2000000,
+                "description": "DEMO hospital bill",
+                "timing": "INPATIENT",
+                "relation": "PROPOSED",
+                "excluded": false,
+                "claim_id": null,
+                "rule_set_id": "RULE-DEMO-A-v1"
+              }
+            ],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "REIMBURSEMENT_SUBMISSION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-12T04:30:00Z",
+                "due_at": "2026-04-11T18:29:59Z",
+                "warn_at": "2026-04-11T18:14:59Z",
+                "owner": "PATIENT",
+                "status": "OPEN",
+                "completed_at": null,
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              },
+              {
+                "deadline_id": "DL-0002",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-04-15T03:00:00Z",
+                "due_at": "2026-03-11T02:30:00Z",
+                "warn_at": "2026-03-11T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-10T02:40:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-04-15T03:00:00Z",
+            "version": 1,
+            "path": "REIMBURSEMENT",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "068d5a27a7c7a20439ed568c3f8bab960a93032c3c969d66638e68b756924909"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0006",
+        "facts": {
+          "case_id": "CASE-0006",
+          "patient_id": "PAT-DEMO-06",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-2",
+          "mode": "REIMBURSEMENT",
+          "admission_type": "EMERGENCY",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": "2026-03-12T04:30:00Z",
+          "intimated_at": "2026-03-10T02:40:00Z",
+          "estimate_paise": 2000000,
+          "expenses": [
+            {
+              "expense_id": "EXP-1",
+              "service_date": "2026-03-11",
+              "amount_paise": 2000000,
+              "description": "DEMO hospital bill"
+            }
+          ],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_REIMBURSEMENT",
+            "status": "COLLECTING",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-03-11",
+            "amount_paise": 2000000,
+            "description": "DEMO hospital bill",
+            "timing": "INPATIENT",
+            "relation": "PROPOSED",
+            "excluded": false,
+            "claim_id": null,
+            "rule_set_id": "RULE-DEMO-A-v1"
+          }
+        ],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "REIMBURSEMENT_SUBMISSION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-12T04:30:00Z",
+            "due_at": "2026-04-11T18:29:59Z",
+            "warn_at": "2026-04-11T18:14:59Z",
+            "owner": "PATIENT",
+            "status": "OPEN",
+            "completed_at": null,
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          },
+          {
+            "deadline_id": "DL-0002",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-04-15T03:00:00Z",
+            "due_at": "2026-03-11T02:30:00Z",
+            "warn_at": "2026-03-11T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-10T02:40:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-04-15T03:00:00Z",
+        "version": 1,
+        "path": "REIMBURSEMENT",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0007": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-20T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "1a60ab80ff9c83d251fb6a1a54d95d4fc59dd65dd101ec58dd066a6ee61fc4fe",
+          "result": "CASE-0007",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0007",
+            "facts": {
+              "case_id": "CASE-0007",
+              "patient_id": "PAT-DEMO-07",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-2",
+              "mode": "REIMBURSEMENT",
+              "admission_type": "PLANNED",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": "2026-03-12T04:30:00Z",
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 2000000,
+              "expenses": [
+                {
+                  "expense_id": "EXP-1",
+                  "service_date": "2026-03-19",
+                  "amount_paise": 50000,
+                  "description": "DEMO pharmacy expense"
+                }
+              ],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_REIMBURSEMENT",
+                "status": "COLLECTING",
+                "approved_paise": 0,
+                "settled_paise": 0
+              },
+              {
+                "claim_id": "PREPOST",
+                "kind": "SUPPLEMENTARY_PRE_POST",
+                "status": "COLLECTING",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [
+              {
+                "expense_id": "EXP-1",
+                "service_date": "2026-03-19",
+                "amount_paise": 50000,
+                "description": "DEMO pharmacy expense",
+                "timing": "POST_HOSP",
+                "relation": "PROPOSED",
+                "excluded": false,
+                "claim_id": null,
+                "rule_set_id": "RULE-DEMO-A-v1"
+              }
+            ],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "REIMBURSEMENT_SUBMISSION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-12T04:30:00Z",
+                "due_at": "2026-04-11T18:29:59Z",
+                "warn_at": "2026-04-11T18:14:59Z",
+                "owner": "PATIENT",
+                "status": "OPEN",
+                "completed_at": null,
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              },
+              {
+                "deadline_id": "DL-0002",
+                "type": "PRE_POST_SUBMISSION",
+                "subject": "PREPOST",
+                "starts_at": "2026-03-12T04:30:00Z",
+                "due_at": "2026-05-26T18:29:59Z",
+                "warn_at": "2026-05-26T18:14:59Z",
+                "owner": "PATIENT",
+                "status": "OPEN",
+                "completed_at": null,
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              },
+              {
+                "deadline_id": "DL-0003",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-20T03:00:00Z",
+                "due_at": "2026-03-08T02:30:00Z",
+                "warn_at": "2026-03-08T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-07T02:30:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-20T03:00:00Z",
+            "version": 1,
+            "path": "REIMBURSEMENT",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "60554c8443fd631d79e4c65dd1e3655816a2aa9d8b20f5a46c4ee81608b8695d"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0007",
+        "facts": {
+          "case_id": "CASE-0007",
+          "patient_id": "PAT-DEMO-07",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-2",
+          "mode": "REIMBURSEMENT",
+          "admission_type": "PLANNED",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": "2026-03-12T04:30:00Z",
+          "intimated_at": "2026-03-07T02:30:00Z",
+          "estimate_paise": 2000000,
+          "expenses": [
+            {
+              "expense_id": "EXP-1",
+              "service_date": "2026-03-19",
+              "amount_paise": 50000,
+              "description": "DEMO pharmacy expense"
+            }
+          ],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_REIMBURSEMENT",
+            "status": "COLLECTING",
+            "approved_paise": 0,
+            "settled_paise": 0
+          },
+          {
+            "claim_id": "PREPOST",
+            "kind": "SUPPLEMENTARY_PRE_POST",
+            "status": "COLLECTING",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [
+          {
+            "expense_id": "EXP-1",
+            "service_date": "2026-03-19",
+            "amount_paise": 50000,
+            "description": "DEMO pharmacy expense",
+            "timing": "POST_HOSP",
+            "relation": "PROPOSED",
+            "excluded": false,
+            "claim_id": null,
+            "rule_set_id": "RULE-DEMO-A-v1"
+          }
+        ],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "REIMBURSEMENT_SUBMISSION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-12T04:30:00Z",
+            "due_at": "2026-04-11T18:29:59Z",
+            "warn_at": "2026-04-11T18:14:59Z",
+            "owner": "PATIENT",
+            "status": "OPEN",
+            "completed_at": null,
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          },
+          {
+            "deadline_id": "DL-0002",
+            "type": "PRE_POST_SUBMISSION",
+            "subject": "PREPOST",
+            "starts_at": "2026-03-12T04:30:00Z",
+            "due_at": "2026-05-26T18:29:59Z",
+            "warn_at": "2026-05-26T18:14:59Z",
+            "owner": "PATIENT",
+            "status": "OPEN",
+            "completed_at": null,
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          },
+          {
+            "deadline_id": "DL-0003",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-20T03:00:00Z",
+            "due_at": "2026-03-08T02:30:00Z",
+            "warn_at": "2026-03-08T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-07T02:30:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-20T03:00:00Z",
+        "version": 1,
+        "path": "REIMBURSEMENT",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0008": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-13T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "a6743f40eece84559dd62dbab9af8e7c0fc26fe424321f35e8a856c00e7510a6",
+          "result": "CASE-0008",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0008",
+            "facts": {
+              "case_id": "CASE-0008",
+              "patient_id": "PAT-DEMO-08",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "PLANNED",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": "2026-03-09T04:30:00Z",
+              "intimated_at": "2026-03-07T02:30:00Z",
+              "estimate_paise": 1000000,
+              "expenses": [],
+              "planned_admission_at": null
+            },
+            "claims": [],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [],
+            "issues": [
+              {
+                "issue_id": "ISS-0001",
+                "code": "DATE_CONFLICT",
+                "message": "Discharge must follow actual admission.",
+                "severity": "BLOCKING",
+                "subject": "facts",
+                "resolved": false
+              }
+            ],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-13T03:00:00Z",
+            "version": 1,
+            "path": "UNDETERMINED",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "NEEDS_ATTENTION"
+          },
+          "hash": "249f5159e2538fa022f7f74729fce973ce0d145469b1dcefca5cfe20dee080ed"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0008",
+        "facts": {
+          "case_id": "CASE-0008",
+          "patient_id": "PAT-DEMO-08",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-1",
+          "mode": "CASHLESS",
+          "admission_type": "PLANNED",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": "2026-03-09T04:30:00Z",
+          "intimated_at": "2026-03-07T02:30:00Z",
+          "estimate_paise": 1000000,
+          "expenses": [],
+          "planned_admission_at": null
+        },
+        "claims": [],
+        "expenses": [],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [],
+        "issues": [
+          {
+            "issue_id": "ISS-0001",
+            "code": "DATE_CONFLICT",
+            "message": "Discharge must follow actual admission.",
+            "severity": "BLOCKING",
+            "subject": "facts",
+            "resolved": false
+          }
+        ],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-13T03:00:00Z",
+        "version": 1,
+        "path": "UNDETERMINED",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "NEEDS_ATTENTION"
+      }
+    },
+    "CASE-0009": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "ba480cbd688b4e1544291681dae901085a0588df68726f7329db8f648cdc4081",
+          "result": "CASE-0009",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0009",
+            "facts": {
+              "case_id": "CASE-0009",
+              "patient_id": "PAT-DEMO-09",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "EMERGENCY",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-10T02:40:00Z",
+              "estimate_paise": 1000000,
+              "expenses": [],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-11T02:30:00Z",
+                "warn_at": "2026-03-11T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-10T02:40:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 1,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "8156e8646f326ec13a28aad0a5e21fed87892f6d1fdafe545faa229d806c2814"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0009",
+        "facts": {
+          "case_id": "CASE-0009",
+          "patient_id": "PAT-DEMO-09",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-1",
+          "mode": "CASHLESS",
+          "admission_type": "EMERGENCY",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": null,
+          "intimated_at": "2026-03-10T02:40:00Z",
+          "estimate_paise": 1000000,
+          "expenses": [],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_CASHLESS",
+            "status": "PREAUTH_DRAFT",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-10T03:00:00Z",
+            "due_at": "2026-03-11T02:30:00Z",
+            "warn_at": "2026-03-11T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-10T02:40:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-10T03:00:00Z",
+        "version": 1,
+        "path": "CASHLESS",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    },
+    "CASE-0010": {
+      "events": [
+        {
+          "event_id": "EVT-000001",
+          "occurred_at": "2026-03-10T03:00:00Z",
+          "actor": "SYSTEM",
+          "action": "CASE_CREATED",
+          "key": "seed",
+          "command_hash": "4813c3acaad60f9f0a7006d0d54f075f36d23b252ff0e1251634226d747acd43",
+          "result": "CASE-0010",
+          "error": null,
+          "previous_hash": null,
+          "snapshot": {
+            "case_id": "CASE-0010",
+            "facts": {
+              "case_id": "CASE-0010",
+              "patient_id": "PAT-DEMO-10",
+              "policy_id": "POL-DEMO-A",
+              "hospital_id": "HSP-DEMO-1",
+              "mode": "CASHLESS",
+              "admission_type": "EMERGENCY",
+              "admitted_at": "2026-03-10T02:30:00Z",
+              "discharged_at": null,
+              "intimated_at": "2026-03-10T02:40:00Z",
+              "estimate_paise": 1000000,
+              "expenses": [],
+              "planned_admission_at": null
+            },
+            "claims": [
+              {
+                "claim_id": "MAIN",
+                "kind": "MAIN_CASHLESS",
+                "status": "PREAUTH_DRAFT",
+                "approved_paise": 0,
+                "settled_paise": 0
+              }
+            ],
+            "expenses": [],
+            "requests": [],
+            "responses": [],
+            "approvals": [],
+            "documents": [],
+            "deadlines": [
+              {
+                "deadline_id": "DL-0001",
+                "type": "INTIMATION",
+                "subject": "MAIN",
+                "starts_at": "2026-03-10T03:00:00Z",
+                "due_at": "2026-03-11T02:30:00Z",
+                "warn_at": "2026-03-11T02:15:00Z",
+                "owner": "PATIENT",
+                "status": "MET",
+                "completed_at": "2026-03-10T02:40:00Z",
+                "rule_set_id": "RULE-DEMO-A-v1",
+                "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+              }
+            ],
+            "issues": [],
+            "script_cursors": {},
+            "evidence_version": 1,
+            "created_at": "2026-03-10T03:00:00Z",
+            "version": 1,
+            "path": "CASHLESS",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+            "summary_status": "OPEN"
+          },
+          "hash": "2a3320db2a363c8482db60d38bd1be0df328fa55b6c83956ca008732801853a6"
+        }
+      ],
+      "state": {
+        "case_id": "CASE-0010",
+        "facts": {
+          "case_id": "CASE-0010",
+          "patient_id": "PAT-DEMO-10",
+          "policy_id": "POL-DEMO-A",
+          "hospital_id": "HSP-DEMO-1",
+          "mode": "CASHLESS",
+          "admission_type": "EMERGENCY",
+          "admitted_at": "2026-03-10T02:30:00Z",
+          "discharged_at": null,
+          "intimated_at": "2026-03-10T02:40:00Z",
+          "estimate_paise": 1000000,
+          "expenses": [],
+          "planned_admission_at": null
+        },
+        "claims": [
+          {
+            "claim_id": "MAIN",
+            "kind": "MAIN_CASHLESS",
+            "status": "PREAUTH_DRAFT",
+            "approved_paise": 0,
+            "settled_paise": 0
+          }
+        ],
+        "expenses": [],
+        "requests": [],
+        "responses": [],
+        "approvals": [],
+        "documents": [],
+        "deadlines": [
+          {
+            "deadline_id": "DL-0001",
+            "type": "INTIMATION",
+            "subject": "MAIN",
+            "starts_at": "2026-03-10T03:00:00Z",
+            "due_at": "2026-03-11T02:30:00Z",
+            "warn_at": "2026-03-11T02:15:00Z",
+            "owner": "PATIENT",
+            "status": "MET",
+            "completed_at": "2026-03-10T02:40:00Z",
+            "rule_set_id": "RULE-DEMO-A-v1",
+            "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+          }
+        ],
+        "issues": [],
+        "script_cursors": {},
+        "evidence_version": 1,
+        "created_at": "2026-03-10T03:00:00Z",
+        "version": 1,
+        "path": "CASHLESS",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "rule_source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision.",
+        "summary_status": "OPEN"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "description": "Three fictional Milestone 1 scenarios. Payer responses are entered by users; no replies are scripted. All amounts are INR paise.",
+  "reference": {
+    "users": {
+      "desk": "DESK_STAFF",
+      "supervisor": "SUPERVISOR",
+      "system": "SYSTEM",
+      "payer": "MOCK_PAYER"
+    },
+    "patients": {
+      "PAT-SURYA": {"name": "Surya"},
+      "PAT-KARTHI": {"name": "Karthi"},
+      "PAT-KAMAL": {"name": "Kamal"},
+      "PAT-RAJINI": {"name": "Rajini"}
+    },
+    "hospitals": {
+      "HSP-AGAR": {"name": "Agar Hospital"},
+      "HSP-SUNLIFE": {"name": "SunLife Hospital"},
+      "HSP-FULLLIFE": {"name": "FullLife Hospital"}
+    },
+    "policies": {
+      "POL-DEMO-A": {
+        "name": "Fictional Learning Policy A",
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-31",
+        "rule_set_id": "RULE-DEMO-A-v1",
+        "network": ["HSP-AGAR", "HSP-FULLLIFE"],
+        "members": {
+          "PAT-SURYA": "2026-01-01", "PAT-KARTHI": "2026-01-01",
+          "PAT-KAMAL": "2026-01-01", "PAT-RAJINI": "2026-01-01"
+        }
+      }
+    },
+    "rules": {
+      "RULE-DEMO-A-v1": {
+        "pre_days": 30,
+        "post_days": 60,
+        "submission_days": 30,
+        "supplementary_days": 15,
+        "cashless_minutes": 60,
+        "discharge_minutes": 180,
+        "warning_minutes": 15,
+        "query_days": 7,
+        "planned_notice_hours": 48,
+        "emergency_notice_hours": 24,
+        "source": "Fictional teaching rules v1; cashless 60/180-minute examples based on IRDAI 2024. Not a coverage decision."
+      }
+    }
+  },
+  "scenarios": {
+    "CASE-0001": {
+      "title": "Planned cashless admission to settlement",
+      "now": "2026-03-10T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0001", "patient_id": "PAT-SURYA", "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-AGAR", "mode": "CASHLESS", "admission_type": "PLANNED",
+        "advised_on": "2026-03-01", "planned_admission_at": "2026-03-10T02:30:00Z",
+        "admitted_at": "2026-03-10T02:30:00Z", "discharged_at": null,
+        "intimated_at": "2026-03-07T02:30:00Z", "estimate_paise": 10000000, "expenses": []
+      }
+    },
+    "CASE-0002": {
+      "title": "Simple reimbursement: post-discharge pharmacy bill",
+      "now": "2026-03-20T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0002", "patient_id": "PAT-KARTHI", "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-SUNLIFE", "mode": "REIMBURSEMENT", "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z", "discharged_at": "2026-03-12T04:30:00Z",
+        "intimated_at": "2026-03-07T02:30:00Z", "estimate_paise": 2000000,
+        "expenses": [{"expense_id": "EXP-1", "service_date": "2026-03-19", "amount_paise": 50000, "description": "DEMO pharmacy expense"}]
+      }
+    },
+    "CASE-0003": {
+      "title": "Reimbursement with direct-paid pre-hospital MRI",
+      "now": "2026-03-13T03:00:00Z",
+      "facts": {
+        "case_id": "CASE-0003", "patient_id": "PAT-KAMAL", "policy_id": "POL-DEMO-A",
+        "hospital_id": "HSP-SUNLIFE", "mode": "REIMBURSEMENT", "admission_type": "PLANNED",
+        "admitted_at": "2026-03-10T02:30:00Z", "discharged_at": "2026-03-12T04:30:00Z",
+        "intimated_at": "2026-03-07T02:30:00Z", "estimate_paise": 10000000,
+        "expenses": [
+          {"expense_id": "EXP-1", "service_date": "2026-03-01", "amount_paise": 650000, "description": "DEMO pre-admission MRI"},
+          {"expense_id": "EXP-2", "service_date": "2026-03-11", "amount_paise": 10000000, "description": "DEMO hospital bill"}
+        ]
+      }
+    }
+  }
+}

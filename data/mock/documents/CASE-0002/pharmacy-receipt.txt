@@ -1,0 +1,13 @@
+FICTIONAL TEACHING DOCUMENT - NOT A REAL MEDICAL OR BILLING RECORD
+Pharmacy Receipt
+Patient Name: Karthi
+Patient Reference: PAT-KARTHI
+Provider Name: Fictional Community Pharmacy
+Bill Number: PHARM-2026-0319-01
+Bill Date: 19-03-2026
+Service Date: 19-03-2026
+Line item amount: INR 500.00
+Total Amount: INR 500.00
+Currency: INR
+Description: Fictional post-discharge pharmacy expense.
+Payment Method: DEMO

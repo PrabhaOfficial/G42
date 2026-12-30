@@ -1,0 +1,12 @@
+FICTIONAL TEACHING VARIANT - INTENTIONALLY INCONSISTENT, NOT A REAL RECORD
+Pharmacy Receipt
+Patient Name: Karthi
+Patient Reference: PAT-KARTHI
+Provider Name: Fictional Community Pharmacy
+Bill Number: PHARM-2026-0319-02
+Bill Date: 19-03-2026
+Service Date: 19-03-2026
+Line item amount: INR 450.00
+Total Amount: INR 500.00
+Currency: INR
+Description: Deliberate line-item total mismatch for the M2 validation demo.

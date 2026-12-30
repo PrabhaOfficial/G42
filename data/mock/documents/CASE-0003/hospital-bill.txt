@@ -1,0 +1,13 @@
+FICTIONAL TEACHING DOCUMENT - NOT A REAL MEDICAL OR BILLING RECORD
+Hospital Bill
+Patient Name: Kamal
+Patient Reference: PAT-KAMAL
+Provider Name: SunLife Hospital
+Bill Number: HOSP-2026-0312-01
+Bill Date: 12-03-2026
+Service Date: 11-03-2026
+Line item amount: INR 40000.00
+Line item amount: INR 60000.00
+Total Amount: INR 100000.00
+Currency: INR
+Description: Fictional inpatient hospital expense.

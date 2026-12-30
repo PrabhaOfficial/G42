@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+.mypy_cache/
+.ruff_cache/
+data/working/
+artifacts/
+config/ai.toml
+.vs/

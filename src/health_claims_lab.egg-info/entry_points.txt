@@ -1,0 +1,4 @@
+[console_scripts]
+claims-api = claims.api.__main__:main
+claims-lab = claims.cli.app:main
+claims-ui = claims.ui.__main__:main

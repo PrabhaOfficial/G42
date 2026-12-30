@@ -1,0 +1,10 @@
+FICTIONAL TEACHING DOCUMENT - NOT A REAL MEDICAL OR BILLING RECORD
+Lab Report
+Patient Name: Kamal
+Patient Reference: PAT-KAMAL
+Provider Name: Fictional Imaging Centre
+Report Date: 01-03-2026
+Service Date: 01-03-2026
+Test Name: DEMO MRI study
+Result: DEMO placeholder only; no clinical finding is represented.
+Signature or Stamp Present: No

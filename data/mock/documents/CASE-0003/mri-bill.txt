@@ -1,0 +1,12 @@
+FICTIONAL TEACHING DOCUMENT - NOT A REAL MEDICAL OR BILLING RECORD
+Imaging Bill
+Patient Name: Kamal
+Patient Reference: PAT-KAMAL
+Provider Name: Fictional Imaging Centre
+Bill Number: IMG-2026-0301-01
+Bill Date: 01-03-2026
+Service Date: 01-03-2026
+Line item amount: INR 6500.00
+Total Amount: INR 6500.00
+Currency: INR
+Description: Fictional pre-admission imaging expense.

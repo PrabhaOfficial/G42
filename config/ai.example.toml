@@ -1,0 +1,49 @@
+# AI model connection settings (used from Milestone 2 onward).
+#
+# 1. Copy this file to config\ai.toml (git-ignored) and edit it there.
+# 2. Pick a profile with `active`, or set CLAIMS_AI_PROFILE for one terminal session.
+# 3. Never paste API keys here: `api_key_env` names the environment variable that holds the key.
+# 4. Check with:  python -m claims ai-config   then   python -m claims ai-check
+#
+# Every profile uses the OpenAI chat-completions API, so switching service is a settings change only.
+# Model names are examples; use any model your account or Ollama install provides.
+# Required: base_url, model, auth ("none" | "bearer" | "api-key").
+# Optional: api_key_env, timeout_seconds (1-600, default 120), temperature (0-2), max_tokens,
+#           structured_output ("json_schema" default | "json_object" | "off").
+# temperature/max_tokens are sent only when set; some newer models reject them.
+
+active = "ollama"
+
+[profiles.ollama]
+# Ollama on this machine. For Ollama on another machine use http://<host-or-ip>:11434/v1 and on
+# that machine set OLLAMA_HOST=0.0.0.0 and allow port 11434 through its firewall.
+# Pull a model that reads images first, e.g.:  ollama pull qwen2.5vl:7b
+base_url = "http://localhost:11434/v1"
+model = "qwen2.5vl:7b"
+auth = "none"
+timeout_seconds = 300
+temperature = 0
+# Use "json_object" or "off" if an older Ollama rejects response_format json_schema.
+structured_output = "json_schema"
+
+[profiles.openai]
+base_url = "https://api.openai.com/v1"
+model = "gpt-4.1-mini"
+auth = "bearer"
+api_key_env = "OPENAI_API_KEY"
+temperature = 0
+
+[profiles.azure]
+# Azure OpenAI v1 endpoint; `model` is your deployment name.
+base_url = "https://YOUR-RESOURCE.openai.azure.com/openai/v1"
+model = "YOUR-DEPLOYMENT"
+auth = "api-key"
+api_key_env = "AZURE_OPENAI_API_KEY"
+temperature = 0
+
+[profiles.gemini]
+base_url = "https://generativelanguage.googleapis.com/v1beta/openai"
+model = "gemini-2.5-flash"
+auth = "bearer"
+api_key_env = "GEMINI_API_KEY"
+temperature = 0
